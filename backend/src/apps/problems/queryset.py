@@ -9,9 +9,7 @@ AUTHOR_DEFERRED_FIELDS = (
 
 class ProblemQuerySet(QuerySet):  # type: ignore[type-arg]
     def _with_base_detail(
-        self,
-        *,
-        with_subject: bool = False,
+        self, *, with_subject: bool = False
     ) -> ProblemQuerySet:
         select_related = [
             'author',

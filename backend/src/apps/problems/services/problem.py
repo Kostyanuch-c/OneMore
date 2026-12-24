@@ -185,7 +185,7 @@ class ProblemService:
 
     def get_recent_problems(self) -> list[ProblemEntity]:
         return self.repository.get_problems_list(
-            filters=Q(),
+            filters=Q(status=PublicationStatus.PUBLISHED),
             limit=6,
             offset=0,
             distinct=False,
